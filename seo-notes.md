@@ -33,3 +33,42 @@ The export filter is Web search, last 3 months; the chart covers August 10–Nov
 5. If indexing concerns arise, obtain the Page Indexing report or URL Inspection results before changing canonical or indexing directives.
 
 The source spreadsheet was read only and has not been edited.
+
+## December 1 accounting visibility baseline
+
+The [December 1 export](https://docs.google.com/spreadsheets/d/10mkE80cn1ORhyEIOIpT7DKl3BLlnkJy0xL2LwXch8oU/edit) covers August 30 through November 29, 2026, for Google Web search.
+
+| Page | Impressions | Clicks | Average position |
+| --- | ---: | ---: | ---: |
+| Construction accounting | 598 | 1 | 21.96 |
+| Bookkeeping and accounting | 833 | 0 | 33.84 |
+| Cash flow forecasting | 374 | 0 | 20.67 |
+| Fractional CFO | 1,266 | 0 | 31.02 |
+
+After publishing the accounting page updates, record the publish date. Once 28 complete days of data are available, compare them with the 28 complete days before publishing in Search Console. Use Web search and an exact page filter for each URL above. Record impressions, clicks, CTR, and average position for each page. Review the Queries tab under each page filter to see what drove the change.
+
+In Search Console, filter Performance to the exact query `cash flow forecasting services charlotte nc` and open the Pages tab to identify the URL Google showed. The December 1 export reports 220 impressions and position 4.16 for that query across the property.
+
+## Accounting outreach drafts
+
+Joe reviewed and approved the job-costing checklist. Share it once the updated construction accounting page is live.
+
+**Facebook post — construction accounting**
+
+> A job can be halfway done and already have used most of its labor budget. Woodson Andrews put together a five-point job-costing checklist you can run with your project manager before the next billing cycle. It covers costs to date, what it will cost to finish, change orders, and the next draw.
+
+[Facebook checklist link](https://charlotte.woodsonandrews.com/construction-accounting-charlotte.html?utm_source=facebook&utm_medium=social&utm_campaign=job_costing_checklist#job-costing-checklist)
+
+**Referral partner note — construction accounting**
+
+> If you work with Charlotte contractors who need a clearer picture of job costs or cash between draws, feel free to pass along this short job-costing checklist from Woodson Andrews. It’s designed for a weekly review between the owner and project manager.
+
+[Partner checklist link](https://charlotte.woodsonandrews.com/construction-accounting-charlotte.html?utm_source=referral_partner&utm_medium=referral&utm_campaign=job_costing_checklist#job-costing-checklist)
+
+**Facebook follow-up — QuickBooks cleanup**
+
+> A bank balance can look right while the books still have missing transactions or months of unreconciled accounts. Here’s what QuickBooks cleanup with Woodson Andrews can cover and where to start if the books are behind.
+
+[Facebook QuickBooks cleanup link](https://charlotte.woodsonandrews.com/quickbooks-cleanup-charlotte.html?utm_source=facebook&utm_medium=social&utm_campaign=quickbooks_cleanup)
+
+Use Facebook’s outbound link clicks or a partner’s available click reporting to track shares. The contact form includes campaign tags for inquiries that follow a tagged visit in the same tab. The site has no visitor analytics integration, so total sessions by campaign are unavailable. Review tagged form submissions separately from Search Console clicks and record which inquiries were qualified.

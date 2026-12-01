@@ -273,6 +273,24 @@ p {
   margin-top: 16px;
 }
 
+.accounting-services {
+  background: var(--white);
+  padding: 20px 0;
+}
+
+.accounting-services-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.accounting-services-links a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .hero-invitation {
   margin-top: 24px;
   max-width: 540px;
