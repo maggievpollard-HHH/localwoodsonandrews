@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360">
+<title>Reclining dental chair with an overhead examination lamp</title>
+<circle cx="220" cy="180" r="170" fill="#052a4f"/>
+<circle cx="220" cy="180" r="158" fill="none" stroke="#e2bc76"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke="#fff" fill="#052a4f">
+<path d="M295 249V98H208L172 131M320 249V89Q320 76 307 76H201L155 118M279 249H333V265H279Z"/>
+<path stroke="#e2bc76" d="M121 121Q147 88 182 125L158 150ZM116 140L96 152M132 149L123 169M147 162V176"/>
+<path d="M206 255V225H239V255M169 255H268V268H169ZM109 166Q96 178 109 190L161 231H260L310 250Q335 249 321 231L265 209H172Z"/>
+<path stroke="#e2bc76" d="M175 209V189H226Q237 189 237 200V209M103 183L87 171Q80 159 94 155L109 166"/>
+<path d="M109 278H331M161 293H279" stroke="#e2bc76" stroke-width="2"/>
+</g></svg>

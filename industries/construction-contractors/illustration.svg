@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360">
+<title>Tower crane lifting a beam above a building frame</title>
+<circle cx="220" cy="180" r="170" fill="#052a4f"/>
+<circle cx="220" cy="180" r="158" fill="none" stroke="#e2bc76"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke="#fff" fill="#052a4f">
+<path d="M131 267V108L147 61L163 108V267M131 108L90 126H348L312 108ZM147 61L312 108M147 61L90 108M90 108H131M131 126L163 161L131 196L163 231L131 267M163 126L131 161L163 196L131 231L163 267"/>
+<path stroke="#e2bc76" d="M287 126V165L247 188H327L287 165M239 188H335V198H239Z"/>
+<path d="M193 267V226H310V267M193 247H310M221 226V267M251 226V267M281 226V267"/>
+<path d="M109 278H331M161 293H279" stroke="#e2bc76" stroke-width="2"/>
+</g></svg>

@@ -80,7 +80,7 @@
 
     <button
       class="menu-toggle"
-      aria-label="Open navigation"
+      aria-label="Toggle navigation"
       aria-expanded="false"
       aria-controls="primary-nav"
     >
@@ -91,10 +91,16 @@
       <a href="#top">Home</a>
       <a href="about-joe-pollard-cpa.html">About Joe</a>
       <a href="#services">Services</a>
-      <a href="#industries">Industries</a>
+      <details class="industry-menu"><summary>Industries</summary><div><a href="/industries/">Industries We Serve</a>
+<a href="/industries/hvac-plumbing-electrical/">HVAC, Plumbing &amp; Electrical Contractors</a>
+<a href="/industries/landscaping-lawn-care/">Landscaping &amp; Lawn Care</a>
+<a href="/industries/construction-contractors/">Construction &amp; General Contractors</a>
+<a href="/industries/dental-healthcare/">Dental &amp; Healthcare Practices</a>
+<a href="/industries/beauty-wellness-aesthetics/">Beauty, Wellness &amp; Aesthetics</a></div></details>
+      <a href="/resources/">Resources</a>
       <a href="#location">Location</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta" href="#contact">Talk With Joe</a>
+      <a class="nav-cta" href="/financial-health-review/">Free Review</a>
     </nav>
 
   </div>
@@ -119,7 +125,7 @@
           <h2>What do you wish you understood better about your business finances?</h2>
           <p>Behind on your books or unsure what you can afford? Tell Joe what’s going on and talk through what needs attention first.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Talk with Joe</a>
+            <a class="button button-primary" href="/financial-health-review/">Schedule Your Complimentary Financial Review</a>
             <a href="#services">Explore services</a>
           </div>
         </div>
@@ -213,6 +219,7 @@
 
         <div class="panel-heading">
           <h2>Who We Serve</h2>
+          <a href="/industries/">Explore industries</a>
         </div>
 
         <div class="industry-grid">
@@ -857,34 +864,51 @@
   method="POST"
 >
 
+  <p>Only name and email are required. Please leave out sensitive financial or patient details.</p>
   <div class="form-row">
     <label>
       Name
-      <input type="text" name="name" required />
+      <input type="text" name="name" autocomplete="name" required />
     </label>
 
     <label>
-      Business
-      <input type="text" name="business" />
+      Business name
+      <input type="text" name="business" autocomplete="organization" />
     </label>
   </div>
 
   <div class="form-row">
     <label>
       Email
-      <input type="email" name="email" required />
+      <input type="email" name="email" autocomplete="email" required />
     </label>
 
     <label>
-      Phone
-      <input type="tel" name="phone" />
+      Phone (optional)
+      <input type="tel" name="phone" autocomplete="tel" />
     </label>
   </div>
 
   <label>
-    What kind of help are you looking for?
+    Industry
+    <select name="industry">
+      <option value="">Choose an industry (optional)</option>
+      <option>HVAC, plumbing or electrical</option>
+      <option>Landscaping or lawn care</option>
+      <option>Construction</option>
+      <option>Dental or healthcare</option>
+      <option>Beauty, wellness or aesthetics</option>
+      <option>Real estate</option>
+      <option>Other</option>
+    </select>
+  </label>
+  <label>
+    Services of interest
     <select name="service_needed">
       <option value="">Select one</option>
+      <option>Complimentary financial health review</option>
+      <option>HR leadership</option>
+      <option>Multiple services</option>
       <option value="Bookkeeping & Accounting">Bookkeeping & Accounting</option>
       <option value="Fractional Controller">Fractional Controller</option>
       <option value="Fractional CFO">Fractional CFO</option>
@@ -897,15 +921,15 @@
   </label>
 
   <label>
-    What are you trying to solve?
+    Message (optional)
     <textarea
       name="message"
-      rows="6"
-      required
+      rows="3"
       placeholder="I’m trying to figure out…"
     ></textarea>
   </label>
 
+  <p role="status"></p>
   <button class="button button-primary" type="submit">
     Send My Question to Joe
   </button>
@@ -997,36 +1021,16 @@
     </span>
   </div>
 
+<div class="container industry-links"><a href="/industries/">Industries We Serve</a>
+<a href="/industries/hvac-plumbing-electrical/">HVAC, Plumbing &amp; Electrical Contractors</a>
+<a href="/industries/landscaping-lawn-care/">Landscaping &amp; Lawn Care</a>
+<a href="/industries/construction-contractors/">Construction &amp; General Contractors</a>
+<a href="/industries/dental-healthcare/">Dental &amp; Healthcare Practices</a>
+<a href="/industries/beauty-wellness-aesthetics/">Beauty, Wellness &amp; Aesthetics</a><a href="/resources/">Resources</a></div>
+<div class="container review-link"><a class="button button-primary" href="/financial-health-review/">Schedule Your Complimentary Financial Review</a></div>
 </footer>
 
 
 <script src="script.js"></script>
-<script>
-  const contactForm = document.getElementById("contact-form");
-
-  contactForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const formData = new FormData(contactForm);
-
-    try {
-      const response = await fetch(contactForm.action, {
-        method: "POST",
-        body: formData,
-        headers: {
-          Accept: "application/json"
-        }
-      });
-
-      if (response.ok) {
-        window.location.href = "thank-you.html";
-      } else {
-        alert("There was a problem sending your message. Please try again.");
-      }
-    } catch (error) {
-      alert("There was a problem sending your message. Please try again.");
-    }
-  });
-</script>
 </body>
 </html>

@@ -63,3 +63,90 @@ if (contactForm && Array.isArray(inquiryCampaign) &&
     contactForm.append(input);
   });
 }
+
+const industries = document.querySelector(".industry-menu");
+if (industries) {
+  function closeDropdown(event) {
+    if (!industries.contains(event.target)) industries.open = false;
+  }
+  document.addEventListener("click", closeDropdown);
+  document.addEventListener("focusin", closeDropdown);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (industries.open) {
+      industries.open = false;
+      industries.querySelector("summary").focus();
+    } else if (primaryNav.classList.contains("open")) {
+      menuToggle.click();
+      menuToggle.focus();
+    }
+  });
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = contactForm.querySelector("button[type=submit]");
+    if (button.disabled) return;
+    const status = contactForm.querySelector('[role="status"]');
+    button.disabled = true;
+    status.textContent = "Sending your request…";
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST", body: new FormData(contactForm),
+        headers: { Accept: "application/json" }
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      track("contact_success");
+      window.location.assign("/thank-you.html");
+    } catch {
+      status.textContent = "We couldn’t send your request. Please retry or email joe.pollard@woodsonandrews.com.";
+      button.disabled = false;
+    }
+  });
+}
+
+// Allow only predefined labels. Never copy URL strings, form values or amounts
+// into events. A future tag manager can consume the existing data layer.
+function track(event, resource) {
+  const entry = { event };
+  if (["salon", "contractor", "trades", "seasonal", "practice"].includes(resource)) {
+    entry.resource = resource;
+  }
+  const industry = location.pathname.split("/")[2];
+  if (location.pathname.startsWith("/industries/") &&
+      ["beauty-wellness-aesthetics", "construction-contractors", "hvac-plumbing-electrical",
+        "landscaping-lawn-care", "dental-healthcare"].includes(industry)) {
+    entry.industry = industry;
+  }
+  if (Array.isArray(inquiryCampaign)) {
+    const allowed = [
+      ["google", "google_business", "gbp", "facebook", "linkedin", "reddit", "email", "outreach", "referral_partner"],
+      ["social", "organic", "email", "referral", "cpc"],
+      ["financial_review", "industry_resources", "job_costing_checklist", "quickbooks_cleanup"]
+    ];
+    campaignFields.forEach((key, i) => {
+      if (allowed[i].includes(inquiryCampaign[i])) entry[key] = inquiryCampaign[i];
+    });
+  }
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(entry);
+  } catch {
+    // A broken analytics integration must never prevent navigation.
+  }
+}
+
+if (location.pathname.startsWith("/industries/") && location.pathname.split("/")[2]) {
+  track("industry_visit");
+}
+document.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  if (link.hasAttribute("download")) track("resource_download", link.pathname.split("/")[2]);
+  else if (link.protocol === "tel:") track("phone_click");
+  else if (link.protocol === "mailto:") track("email_click");
+  else if (link.pathname === "/financial-health-review/" || link.hash === "#contact") {
+    track("consultation_click");
+  }
+});

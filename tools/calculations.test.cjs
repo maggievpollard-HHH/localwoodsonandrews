@@ -1,0 +1,16 @@
+const assert = require("node:assert/strict");
+const { salon, contractor, trades, seasonal } = require("../resources/tools.js");
+const values = Object.values;
+assert.deepEqual(values(salon([6,5,850,3200,100])), [4250,550,"5"]);
+assert.deepEqual(values(salon([6,4,850,3200,100])), [3400,-200,"5"]);
+assert.equal(values(salon([4,0,100,10,100]))[2],"Beyond capacity");
+assert.equal(values(salon([4,1,0.3,0.6,0.1]))[2],"3");
+assert.throws(()=>salon([1,2,0,0,0]));
+assert.deepEqual(values(contractor([80000,5000,22000,24000,16000,4000,8000])), [85000,19000,11000,11000/85000*100]);
+assert.deepEqual(values(contractor([100,-50,25,25,0,0,5])),[50,0,-5,-10]);
+assert.throws(()=>contractor([10,-20,0,0,0,0,0]));
+assert.deepEqual(values(trades([1500,10,45,500,75,175])),[450,300,20]);
+assert.deepEqual(values(trades([0,2.5,15,0,0,0])),[37.5,-37.5,null]);
+assert.deepEqual(values(seasonal([8000,5000,10000,5000,10000,18000,14000])),[3000,-2000,2000,2000]);
+assert.deepEqual(values(seasonal([0,0.2,0.1,0.2,0.3])),[0.1,0,0]);
+assert.deepEqual(values(trades([10,0.5,2.01,0,0,0])),[1.01,8.99,8.99/10*100]);

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360">
+<title>Ornamental trees and a winding path through landscaped beds</title>
+<circle cx="220" cy="180" r="170" fill="#052a4f"/>
+<circle cx="220" cy="180" r="158" fill="none" stroke="#e2bc76"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke="#fff" fill="#052a4f">
+<circle cx="258" cy="116" r="30" stroke="#e2bc76"/>
+<path d="M77 211Q181 167 350 215M90 242Q221 176 344 236"/>
+<path d="M174 268Q342 228 180 202Q312 230 257 268" fill="#e2bc76" stroke="#e2bc76"/>
+<path d="M154 186C54 180 140 60 154 66C175 60 244 180 154 186ZM297 195C248 195 289 123 297 123C311 123 348 195 297 195Z"/>
+<path stroke="#e2bc76" d="M154 222V105M154 160L125 131M154 145L172 123M297 214V151L297 178L310 165M111 258L99 244M111 258L114 239M111 258L128 245"/>
+<path d="M109 278H331M161 293H279" stroke="#e2bc76" stroke-width="2"/>
+</g></svg>

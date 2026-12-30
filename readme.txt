@@ -13,7 +13,7 @@ FILES
 - script.js: mobile menu, current year, and contact-section scrolling
 - CNAME: custom domain, charlotte.woodsonandrews.com
 - sitemap.xml and robots.txt: search discovery files
-- thank-you.html and thanks.html: confirmation pages; the contact form does not currently configure a redirect to either page
+- thank-you.html and thanks.html: confirmation pages; the homepage redirects to thank-you.html after a successful JavaScript submission
 
 PUBLISHING UPDATES
 1. Review changes locally, then commit and push them to the GitHub repository:
@@ -35,3 +35,18 @@ CONTENT AND LAUNCH CHECKS
 - Review tax-related service wording and professional boundaries with Joe.
 - Publish a precise business address or embedded map only if desired.
 - Add a privacy policy before running paid advertising.
+
+INDUSTRY PAGES
+- Edit tools/industries.txt for industry copy and tools/render.py for shared page markup.
+- Keep each illustration.svg in its industry folder with a descriptive <title>.
+- Run python3 tools/render.py to refresh the pages, navigation, footer links and sitemap. Review and commit the generated files together with the source changes.
+- Preview from the repository root with python3 -m http.server 8000 and open http://localhost:8000/industries/ so root-relative links work.
+
+FINANCIAL REVIEW AND RESOURCES
+- Run python3 -B tools/render.py from the repository root after changing the homepage form, industry content, tools/resources.py, tools/worksheets.py or tools/articles.py. The generated HTML and PDFs are served directly.
+- Preview /financial-health-review/ and /resources/ on the local server. Appointment requests use the existing Formspree endpoint. Joe confirms the time. The preview form is live unless explicitly mocked.
+- Run node --test tools/calculations.test.cjs to check calculator examples and edge cases. Forms and calculators share script.js and resource calculations live in resources/tools.js.
+- To refresh a worksheet, load its local resource page in Chromium with Playwright, then call worksheetPDF(page, id) from tools/print.mjs in the repository root. IDs are salon, contractor, trades, seasonal and practice. Each PDF links back to the public URL after launch.
+- Events are queued in window.dataLayer. No analytics provider is installed. Map industry_visit, resource_download, calculator_complete, checklist_complete, consultation_click, contact_success, email_click and phone_click to the chosen provider once. A download event records the click. Calculator results update live and completion records an explicit Calculate action.
+- Tag inbound links with all three UTM fields. Example query for /resources/ is ?utm_source=linkedin&utm_medium=social&utm_campaign=industry_resources
+- Other source/medium pairs include google_business/organic, facebook/social, reddit/social and outreach/email. Use financial_review for the review campaign. Never include personal information in campaign labels. Valid campaign values persist for the tab and accompany the inquiry. Analytics receives only predefined labels in script.js.

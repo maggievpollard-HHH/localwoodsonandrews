@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360">
+<title>Salon styling chair in front of an arched mirror</title>
+<circle cx="220" cy="180" r="170" fill="#052a4f"/>
+<circle cx="220" cy="180" r="158" fill="none" stroke="#e2bc76"/>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke="#fff" fill="#052a4f">
+<path stroke="#e2bc76" d="M133 219V141A87 87 0 0 1 307 141V219ZM146 190V141A74 74 0 0 1 294 141V190M188 133L231 90M210 134L232 112"/>
+<path d="M209 253V216H231V253M173 253H267L283 267H157ZM154 211V185H128V173H165V211M286 211V185H312V173H275V211M168 211L162 163Q162 148 179 148H261Q278 148 278 163L272 211Z"/>
+<rect x="149" y="205" width="142" height="21" rx="9"/>
+<path stroke="#e2bc76" d="M183 163V190M201 163V190M220 163V190M239 163V190M257 163V190"/>
+<path d="M109 278H331M161 293H279" stroke="#e2bc76" stroke-width="2"/>
+</g></svg>
