@@ -891,6 +891,7 @@ p {
 
 /* FOOTER */
 
+.simple-footer,
 .site-footer {
   padding: 52px 0 22px;
   color: rgba(255, 255, 255, 0.78);

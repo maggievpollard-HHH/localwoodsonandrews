@@ -48,7 +48,7 @@ def build(root, base, header, footer, fonts, cta, rows):
 </html>
 ''')
     form = re.search('<form.*?</form>', (root/'index.html').read_text(), re.S)[0]
-    form = form.replace('<option>Complimentary','<option selected>Complimentary').replace('Send My Question to Joe','Request my review').replace('I’m trying to figure out…','Preferred times, time zone or a question for Joe').replace('</form>', '<input type="hidden" name="request" value="30-minute financial health review"></form>')
+    form = form.replace('<option>Complimentary financial health review</option>', '<option selected value="Complimentary financial health review">Free financial review</option>').replace('Send My Question to Joe','Request my review').replace('I’m trying to figure out…','Preferred times, time zone or a question for Joe').replace('</form>', '<input type="hidden" name="request" value="30-minute financial health review"></form>')
     schedule = '<a class="button button-primary" href="#contact-form">Schedule Your Complimentary Financial Review</a>'
     page(review, 'Complimentary Financial Health Review',
          'Spend 30 minutes with Joe Pollard, CPA, discussing your business finances. The conversation is confidential and comes with no obligation.',
