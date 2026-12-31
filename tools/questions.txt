@@ -1,0 +1,40 @@
+cash|Cash flow and growth|cash-flow-forecasting|Cash flow forecasting
+Why am I short of cash when sales are up?|Compare the dates you pay for labor and materials with the dates customers pay you. If a new order requires $6,000 in supplies today and the customer pays next month, growing sales can widen this week’s cash gap. Put those dates on a weekly calendar before accepting another order.
+Which overdue invoices should I follow up on first?|Start with payments that could change your next payroll or supplier decision. Separate invoices waiting on paperwork from those a customer disputes. A missing purchase order number may take one call to resolve, while a disputed delivery needs a different conversation.
+Can I afford to open a second location?|Write down the deposits, buildout and equipment due before opening. Then estimate monthly payroll and rent while sales build. Try moving opening day back eight weeks. Which bills would the first location have to cover, and for how long?
+How much can I spend on equipment this month?|List your lowest projected weekly cash balance over the next quarter. Recalculate it after the purchase, including installation and training. Compare that low point with the cash you need for scheduled commitments and unexpected repairs.
+When would a part-time CFO help?|Consider bringing in a CFO when your books tell you what happened but you still have to choose between competing plans. For example, ask what hiring a manager or buying a truck would each do to cash over the next six months. A one-time comparison may be enough for a single decision.
+---
+books|Bookkeeping and reporting|bookkeeping-accounting|Bookkeeping and accounting
+Why does QuickBooks show more money than my bank?|Compare the same account on the same date. Look for deposits still in transit, duplicate income and missing withdrawals. If a customer payment appears once on an invoice and again as a new sale from the bank feed, trace both records before making changes.
+What should I look at each month besides profit?|Check what customers owe, what bills are due and what changed in the bank. Compare each with last month. If profit rose while overdue invoices doubled, collecting outstanding balances may matter more this week than finding new work.
+Do I need a bookkeeper or a controller?|If receipts are piling up and transactions remain uncategorized, start with bookkeeping. If transactions are current but the team cannot explain changing balances or deliver consistent reports, a controller can review the close and assign responsibility for corrections.
+---
+people|Hiring and operations|workforce-planning|Workforce planning
+Should I hire another employee or keep paying overtime?|Compare the cost of recurring overtime with wages, benefits, recruiting and training for a new hire. Look at a quiet month as well as a busy one. A short spike in orders and a year-round backlog call for different staffing plans.
+Why do good employees keep leaving?|Group departures by role, supervisor and time on the job. Early departures can point to a gap between the job description and the daily work. Ask experienced employees which scheduling, workload or advancement issues would make them consider leaving.
+---
+construction-contractors|Construction and general contracting|construction-accounting|Construction accounting
+How can a job run over budget when the invoices look fine?|Check purchase orders and subcontractor commitments that have yet to hit the books. For each phase, add posted costs, unpaid commitments and other work left to finish. Remove any overlap before comparing the total with the estimate.
+Should I include an unsigned change order in my forecast?|Keep the proposed payment separate from approved work. Include costs you have already committed to, then compare cash with and without the proposed payment. That shows how much depends on approval and when a delay could affect payroll.
+How do I know whether my next bid covers overhead?|Estimate the office, insurance and other shared costs the business must cover for the year. Divide those costs by realistic billable hours or another measure that reflects how you work. Apply that share to the bid and check that you haven’t counted it elsewhere.
+---
+hvac-plumbing-electrical|HVAC, plumbing and electrical|controller-services|Controller services
+Are callbacks wiping out our service profit?|Attach each return trip to the original ticket. Add drive time, labor, parts and any warranty reimbursement. Compare the remaining profit by repair type to decide whether to change truck inventory, training or pricing.
+Should we stock more parts on each truck?|Count trips to the supplier for one frequently missing part. Compare the paid travel time and missed appointments with the cost of carrying extras across the fleet. Test one truck first and measure how many trips it saves.
+Can we afford another service van?|Add the monthly vehicle cost, insurance, tools, fuel and technician pay. Divide that total by the amount each additional call contributes after other direct costs. Compare the number of calls needed with the work you currently turn away.
+---
+landscaping-lawn-care|Landscaping and lawn care|cash-flow-forecasting|Seasonal cash flow planning
+Which lawn care contracts should I reprice?|Look for stops with extra travel, frequent cleanup or more visits than the original bid allowed. A 20-minute detour for three people uses one paid crew hour per visit. Price that time across the season before sending renewals.
+Should I rent a mower or buy one?|Count the days you expect to use the mower, including slower months. Compare rental and delivery charges with ownership costs over the same period, allowing for maintenance and resale value. Check whether winter payments fall in a low-cash month.
+How much does a rain delay cost my crew?|Compare the planned route with what actually happened. Include paid downtime, repeat travel and overtime to catch up. Separate visits that moved to another day from visits you lost entirely so you don’t count delayed revenue as a loss.
+---
+dental-healthcare|Dental and healthcare practices|fractional-cfo|Fractional CFO services
+Why are collections flat when production is rising?|Compare payments with the visits that generated them. Recent production may still be awaiting payment. Review older balances by payer, separating rejected claims from normal processing delays. Use aggregate reports without patient identifiers.
+Would a new provider cover the cost of another assistant?|Estimate collections from additional completed visits after lab fees, materials and provider pay. Compare that amount with wages, benefits and training for the assistant. Allow for the weeks between the first payroll and the first collections.
+Should we buy equipment or keep referring procedures out?|Estimate how many referred procedures the practice could realistically handle with its current staff and rooms. Compare the extra collections after direct costs with equipment payments, training and maintenance. Test a slower first quarter before committing.
+---
+beauty-wellness-aesthetics|Salons, wellness and med spas|small-business-accounting|Small business accounting
+Is booth rental more profitable than commission?|Compare a month of rental income after vacancies and shared expenses with service sales after commissions, supplies and other staffing costs. Use the same space and time period for both. Include the time you spend managing each arrangement.
+Which salon services should I reprice first?|Subtract products and commissions from each service price. Divide what remains by the full time the service occupies, including setup and cleanup. Start with popular bookings that leave the least per hour and check whether timing or supply use explains the gap.
+How many treatments would cover a new device payment?|Subtract disposable supplies and provider pay from the amount collected per treatment. If that leaves $80 and the device payment is $1,600, it takes 20 treatments a month just to cover the payment. Add training and maintenance before setting a booking target.

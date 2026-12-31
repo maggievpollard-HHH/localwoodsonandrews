@@ -36,14 +36,15 @@
   </div>
 </header>
 <main class="guide">
-<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Worksheet</nav>
-<p class="eyebrow">Woodson Andrews · Worksheet</p>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Calculator</nav>
+<p class="eyebrow">Woodson Andrews · Calculator</p>
 <h1>Contractor Job Costing Calculator</h1>
 <p class="deck">Compare an approved contract with the full cost to finish the job. See both gross profit and the margin left after overhead.</p>
 
 <p>Enter totals for the entire job, including actual costs plus estimates to complete. Include payroll burden in labor. Enter a negative change for a credit. Leave unapproved work out of revenue.</p>
-<p>Works in this browser. No email required.</p><p><a download href="/resources/contractor/worksheet.pdf">Download printable worksheet (PDF)</a></p>
+<p>Your entries stay in this browser. No email required.</p><p><a download href="/resources/contractor/worksheet.pdf">Download printable worksheet (PDF)</a></p>
 <form data-tool="contractor">
+<p class="tool-label">Example figures · Edit to try your own</p>
 <div class="fields"><label>Original contract ($)<input type="number" step="0.01" min="0" max="100000000" value="80000" required></label>
 <label>Net approved changes ($)<input type="number" step="0.01" min="-100000000" max="100000000" value="5000" required></label>
 <label>Labor ($)<input type="number" step="0.01" min="0" max="100000000" value="22000" required></label>
@@ -54,15 +55,18 @@
 </div>
 <button class="button button-primary" type="submit">Calculate</button>
 <button class="button" type="reset">Reset example</button>
+<p class="tool-label">Your results</p>
 <output tabindex="-1" aria-live="polite"></output>
+<p class="interpretation" aria-live="polite"></p>
 </form>
+<aside class="tool-invite"><h2>Will the next draw cover payroll?</h2>
+<p>Review the timing of draws, subcontractor bills and pending change orders with Joe.</p><a class="button button-primary" href="/financial-health-review/?tool=contractor">Talk through a job with Joe</a>
+<small>Complimentary 30-minute conversation with Joe Pollard, CPA</small></aside>
 <h2>How to read the results</h2><p>Approved revenue equals contract plus changes. Subtract direct costs for gross profit, then overhead for job profit. Job margin equals job profit divided by approved revenue × 100.</p>
 <h2>Worked example</h2><p>A job with $85,000 approved and $66,000 in direct costs has $19,000 gross profit. After $8,000 overhead, $11,000 remains (12.94%). A $3,000 equipment overrun would reduce that to $8,000. Check rental extensions before updating your bid.</p>
 <p>For planning only. Check the figures against your own records.</p>
 <p>Read <a href="/resources/contractor-financial-mistakes/">Five Financial Mistakes General Contractors Should Avoid</a></p><p>Industry services · <a href="/industries/construction-contractors/">Construction &amp; General Contractors</a></p>
-<aside><h2>Talk with Joe Pollard, CPA</h2>
-<p>Bring one question to a complimentary, confidential 30-minute conversation. Based in Charlotte, Joe offers remote support nationwide. Ask about project work or ongoing executive-level financial and HR leadership.</p>
-<a class="button button-primary" href="/financial-health-review/">Schedule Your Complimentary Financial Review</a></aside>
+
 </main>
 <footer class="simple-footer"><div class="container industry-links"><a href="/industries/">Industries We Serve</a>
 <a href="/industries/hvac-plumbing-electrical/">HVAC, Plumbing &amp; Electrical Contractors</a>

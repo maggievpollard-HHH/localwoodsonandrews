@@ -50,3 +50,13 @@ FINANCIAL REVIEW AND RESOURCES
 - Events are queued in window.dataLayer. No analytics provider is installed. Map industry_visit, resource_download, calculator_complete, checklist_complete, consultation_click, contact_success, email_click and phone_click to the chosen provider once. A download event records the click. Calculator results update live and completion records an explicit Calculate action.
 - Tag inbound links with all three UTM fields. Example query for /resources/ is ?utm_source=linkedin&utm_medium=social&utm_campaign=industry_resources
 - Other source/medium pairs include google_business/organic, facebook/social, reddit/social and outreach/email. Use financial_review for the review campaign. Never include personal information in campaign labels. Valid campaign values persist for the tab and accompany the inquiry. Analytics receives only predefined labels in script.js.
+
+90-DAY RESOURCE PILOT
+- Day 1 is the public launch of the updated tools. At days 30, 60 and 90, export Formspree submissions to a private location outside the website repository. Exclude spam and tests. Use the same export timezone each time.
+- Run python3 tools/resource_report.py /private/path/submissions.csv YYYY-MM-DD using the actual launch date. The report includes days 1–90 and counts requests, not unique leads or booked appointments. Use --date-column for a custom ISO timestamp header.
+- Compare requests by resource, status and channel. Viewed means a tool visit or tagged review link, edited means an input changed, completed means a valid edited calculation was submitted or all checks were marked. These are same-tab signals, not proof that a tool caused the request. Figures and checklist answers are not attached. Track qualified conversations separately.
+- Without an analytics provider the data layer does not provide traffic totals. Resource visits, calculator completions, checklist completions and consultation clicks are browser events only. Use the Formspree report to identify inquiries, not visit-to-inquiry rates.
+
+BUSINESS OWNER QUESTIONS
+- Edit tools/questions.txt and run python3 -B tools/render.py. Each group begins with slug|label|service page stem|link text and contains one question|answer per line. Keep the five industry slugs aligned with the directory links.
+- For an optional topic review, export the Search Console performance Queries.csv in English to a private location. Run python3 tools/query_review.py /private/path/Queries.csv. The local report sorts question-style queries by impressions. Wording matches are suggestions based on common words. Check intent manually before changing the guide. Never commit search data.

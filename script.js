@@ -64,6 +64,32 @@ if (contactForm && Array.isArray(inquiryCampaign) &&
   });
 }
 
+// Keep only the most recent tool and its use status in this tab.
+const resourceIds = ["salon", "contractor", "trades", "seasonal", "practice"];
+const activeTool = document.querySelector("[data-tool]")?.dataset.tool;
+const requestedTool = shareParameters.get("tool");
+const toolKey = "wa-last-tool";
+let referral;
+function rememberTool(id, status) {
+  referral = { id, status };
+  try { sessionStorage.setItem(toolKey, JSON.stringify(referral)); } catch {}
+}
+try {
+  const saved = JSON.parse(sessionStorage.getItem(toolKey));
+  if (resourceIds.includes(saved?.id) && ["viewed", "edited", "completed"].includes(saved.status)) referral = saved;
+} catch {}
+if (resourceIds.includes(activeTool)) {
+  rememberTool(activeTool, "viewed");
+  track("resource_visit", activeTool);
+} else if (resourceIds.includes(requestedTool) && requestedTool !== referral?.id) {
+  rememberTool(requestedTool, "viewed");
+}
+if (contactForm && referral) {
+  const notice = document.createElement("small");
+  notice.textContent = "Your request includes the resource name and usage status. Calculator entries and checklist answers stay in your browser.";
+  contactForm.querySelector('[type="submit"]').before(notice);
+}
+
 const industries = document.querySelector(".industry-menu");
 if (industries) {
   function closeDropdown(event) {
@@ -92,12 +118,18 @@ if (contactForm) {
     button.disabled = true;
     status.textContent = "Sending your request…";
     try {
+      const data = new FormData(contactForm);
+      if (referral) {
+        data.set("resource", referral.id);
+        data.set("resource_status", referral.status);
+      }
       const response = await fetch(contactForm.action, {
-        method: "POST", body: new FormData(contactForm),
+        method: "POST", body: data,
         headers: { Accept: "application/json" }
       });
       if (!response.ok) throw new Error("Submission failed");
-      track("contact_success");
+      track("contact_success", referral?.id);
+      try { sessionStorage.removeItem(toolKey); } catch {}
       window.location.assign("/thank-you.html");
     } catch {
       status.textContent = "We couldn’t send your request. Please retry or email joe.pollard@woodsonandrews.com.";
@@ -110,7 +142,7 @@ if (contactForm) {
 // into events. A future tag manager can consume the existing data layer.
 function track(event, resource) {
   const entry = { event };
-  if (["salon", "contractor", "trades", "seasonal", "practice"].includes(resource)) {
+  if (resourceIds.includes(resource)) {
     entry.resource = resource;
   }
   const industry = location.pathname.split("/")[2];
@@ -147,6 +179,34 @@ document.addEventListener("click", event => {
   else if (link.protocol === "tel:") track("phone_click");
   else if (link.protocol === "mailto:") track("email_click");
   else if (link.pathname === "/financial-health-review/" || link.hash === "#contact") {
-    track("consultation_click");
+    track("consultation_click", referral?.id);
   }
 });
+
+const questionGuide = document.querySelector(".owner-questions");
+if (questionGuide) {
+  const filter = questionGuide.querySelector(".question-filter");
+  const search = filter.querySelector("input");
+  const notice = filter.querySelector('[role="status"]');
+  const topics = questionGuide.querySelectorAll("nav a");
+  function filterQuestions() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/);
+    let total = 0;
+    for (const link of topics) {
+      const section = document.getElementById(link.hash.slice(1));
+      let matches = 0;
+      for (const item of section.querySelectorAll("details")) {
+        const text = (link.textContent + " " + item.querySelector("summary").textContent + " " + item.querySelector("p").textContent).toLowerCase();
+        item.hidden = !terms.every(term => text.includes(term));
+        if (!item.hidden) matches++;
+      }
+      section.hidden = link.hidden = !matches;
+      total += matches;
+    }
+    notice.textContent = !total ? "No matches. Try a shorter phrase or clear the search." :
+      total + (total === 1 ? " question" : " questions");
+  }
+  filter.hidden = false;
+  search.addEventListener("input", filterQuestions);
+  filterQuestions();
+}

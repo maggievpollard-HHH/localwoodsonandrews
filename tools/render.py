@@ -49,21 +49,45 @@ source = (root/'construction-accounting-charlotte.html').read_text()
 header = re.search('<header.*?</header>',source,re.S)[0].replace('src="logo.png"', 'src="/logo.png"')
 fonts = source[source.index('<link rel="preconnect"'):source.index('<link rel="stylesheet" href="styles.css"')].strip()
 
-region = 'Based in Charlotte, we serve Mecklenburg County and nearby communities from Concord, North Carolina, to Fort Mill, South Carolina. Remote consultations and ongoing support are available nationwide.'
+region = 'Based in Charlotte, NC. Remote consultations available nationwide.'
 
 def paragraph(value):
-    return '<p>'+re.sub(r'\[(.*?)\]\(([a-z-]+)\)',r'<a href="/\2-charlotte.html">\1</a>',e(value))+'</p>'
+    value = e(value).replace('[Joe Pollard, CPA](about-joe-pollard-cpa)', '<a href="/about-joe-pollard-cpa.html">Joe Pollard, CPA</a>')
+    return '<p>'+re.sub(r'\[(.*?)\]\(([a-z-]+)\)',r'<a href="/\2-charlotte.html">\1</a>',value)+'</p>'
 
-def render(url,title,description,h1,lead,art,body):
+def render(url,title,description,h1,lead,body):
     name = links[url]
     crumbs = {'/':'Home',home:links[home],url:name}
     trail = ' / '.join(e(label) if u==url else f'<a href="{u}">{label}</a>' for u,label in crumbs.items())
+    if url != home:
+        trail = f'<a href="{home}">← All industries</a>'
     graph = [{'@type':'BreadcrumbList','itemListElement':[
         dict({'@type':'ListItem'},position=i,name=label,item=base+u)
         for i,(u,label) in enumerate(crumbs.items(),1)]}]
     graph.append({'@type':'Service','name':title.split(' |')[0],'url':base+url,
                   'description':description,'areaServed':['Charlotte, NC','United States'],
                   'provider':{'@type':'Organization','name':'Woodson Andrews','url':base+'/'}})
+    extra_style = '<link rel="stylesheet" href="/advisor.css">' if url == home else ''
+    content = body if url == home else f'''<main class="sectors">
+  <section class="sector-intro">
+    <div class="container">
+      <nav aria-label="Breadcrumb">{trail}</nav>
+      <div class="sector-grid">
+        <div>
+          <p class="eyebrow">{e(name) if url!=home else 'Woodson Andrews · Charlotte, NC'}</p>
+          <h1>{e(h1)}</h1>
+          <p>{e(lead)}</p>
+          <a class="button button-primary" href="{review}">Request a free financial review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {body}
+  <p>{region}</p>
+  {cta}
+  <p><a href="mailto:joe.pollard@woodsonandrews.com">joe.pollard@woodsonandrews.com</a></p>
+  </section>
+</main>'''
     directory = root/url.strip('/')
     directory.mkdir(exist_ok=True)
     (directory/'index.html').write_text(f'''<!DOCTYPE html>
@@ -81,32 +105,12 @@ def render(url,title,description,h1,lead,art,body):
   <meta property="og:image" content="{base}/joe-pollard.jpg">
   <meta property="og:image:alt" content="Joe Pollard, CPA, of Woodson Andrews">
   {fonts}
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css">{extra_style}
   <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},indent=2)}</script>
 </head>
 <body>
 {header}
-<main class="sectors">
-  <section class="sector-intro">
-    <div class="container">
-      <nav aria-label="Breadcrumb">{trail}</nav>
-      <div class="sector-grid">
-        <div>
-          <p class="eyebrow">{e(name) if url!=home else 'Woodson Andrews · Charlotte, NC'}</p>
-          <h1>{e(h1)}</h1>
-          <p>{e(lead)}</p>
-          {cta}
-        </div>
-        {art}
-      </div>
-    </div>
-  </section>
-  {body}
-  <p>{region}</p>
-  {cta}
-  <p><a href="mailto:joe.pollard@woodsonandrews.com">joe.pollard@woodsonandrews.com</a></p>
-  </section>
-</main>
+{content}
 <footer class="simple-footer">
   {footer.split('<div class="container review-link">')[0]}
   <div class="container">Woodson Andrews · Charlotte, North Carolina · <a href="/">Home</a></div>
@@ -116,25 +120,87 @@ def render(url,title,description,h1,lead,art,body):
 </html>
 ''')
 
+services = [
+    ('Bookkeeping and accounting', 'bookkeeping-accounting'),
+    ('Controller oversight', 'controller-services'),
+    ('Fractional CFO planning', 'fractional-cfo'),
+    ('HR and workforce planning', 'fractional-hr-leadership'),
+]
 cards = ''
-for r in rows:
-    slug,name,title,desc,headline,lead,problem,p1,p2,help_title,*rest = r
+for row in rows:
+    *row, service_heading = row
+    slug, name, title, desc, question, headline, lead, concern = row[:8]
+    issues = ''.join(f'<li>{e(item)}</li>' for item in row[8:11])
+    reports, experience, bio, example, setup, outcome = row[15:21]
     url = home+slug+'/'
-    art = f'<img src="{url}illustration.svg" width="440" height="360" alt="{e((root/url.strip("/")/"illustration.svg").read_text().split("<title>")[1].split("</title>")[0])}">'
-    cards += f'<article><h2><a href="{url}">{e(name)}</a></h2>{paragraph(lead)}</article>\n'
-    def pairs(items):
-        return '\n'.join(f'<h3>{e(h)}</h3>'+paragraph(p) for h,p in zip(items[::2],items[1::2]))
-    body = f'''<section><h2>{e(problem)}</h2>{paragraph(p1)}{paragraph(p2)}</section>
-  <section><h2>{e(help_title)}</h2>{pairs(rest[:6])}</section>
-  <section><h2>{e(rest[6])}</h2>{paragraph(rest[7])}</section>
-  <section><h2>Frequently asked questions</h2>{pairs(rest[8:-2])}</section>
-  <section><h2>{e(rest[-2])}</h2>{paragraph(rest[-1])}'''
-    render(url,title,desc,headline,lead,art,body)
+    cards += f'<li><a href="{url}"><strong>{e(name)}</strong><span>{e(question)}</span></a></li>\n'
+    offerings = ''.join(
+        f'<div><dt><a href="/{link}-charlotte.html">{label}</a></dt><dd>{e(text)}</dd></div>'
+        for (label, link), text in zip(services, row[11:15], strict=True))
+    faq = ''.join(f'<details><summary>{e(q)}</summary>{paragraph(a)}</details>'
+                  for q,a in zip(row[21:-2:2],row[22:-2:2],strict=True))
+    body = f'''<section><h2>{e(concern)}</h2><ul class="sector-issues">{issues}</ul></section>
+  <section><h2>{e(service_heading)}</h2><dl class="sector-services">{offerings}</dl></section>
+  <section class="sector-report"><h2>What your monthly review could include</h2>{paragraph(reports)}
+    <details><summary>Example · {e(example)}</summary>{paragraph(setup)}{paragraph(outcome)}</details>
+  </section>
+  <section><h2>{e(experience)}</h2>{paragraph(bio)}</section>
+  <section><h2>Frequently asked questions</h2>{faq}<p><a href="/resources/business-owner-questions/#{slug}">More questions from business owners</a></p></section>
+  <section><h2>{e(row[-2])}</h2>{paragraph(row[-1])}
+  <p>Start with a complimentary 30-minute call with Joe. Together you’ll decide whether a one-time review or ongoing support fits your business.</p>'''
+    render(url,title,desc,headline,lead,body)
 
-render(home,'Industries We Serve | Woodson Andrews Charlotte', 'Explore CPA-led bookkeeping, fractional CFO and HR services for contractors, landscapers, healthcare practices and beauty businesses in Charlotte and nationwide.',
-       links[home], 'From the cost of a service call to the budget for a second practice, start with the decisions you face every week.',
-       '<img src="/joe-pollard.jpg" alt="Joe Pollard, CPA, of Woodson Andrews">',
-       f'<div class="container sector-cards">{cards}</div><section><h2>Work directly with Joe Pollard, CPA</h2><p>Choose monthly <a href="/bookkeeping-accounting-charlotte.html">bookkeeping</a>, a focused project or ongoing <a href="/fractional-cfo-charlotte.html">fractional CFO</a> and <a href="/fractional-hr-leadership-charlotte.html">HR leadership</a>. Get experienced executive guidance without hiring full-time executives. Joe responds personally when questions come up between meetings.</p>')
+service_links = ''.join(f'<a class="proof-item" href="/{link}-charlotte.html"><strong>{label}</strong><span>{e(note)}</span></a>'
+                        for (label, link), note in zip(services, [
+                            'Monthly books and reporting', 'Job costs and financial controls',
+                            'Cash flow and investment decisions', 'Hiring and compensation'], strict=True))
+directory_content = f'''<main class="industry-directory">
+  <section class="about-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Industries We Serve</nav>
+      <div class="about-hero-grid">
+        <div>
+          <p class="eyebrow">Woodson Andrews · Charlotte, NC</p>
+          <h1>Industries we serve<span>Work directly with Joe.</span></h1>
+          <p class="about-hero-intro">Whether you’re pricing a job, hiring a crew or expanding a practice, Joe Pollard, CPA, helps you see what the decision means for your cash flow and your team.</p>
+          <a class="button button-primary" href="#industries">Find your industry</a>
+        </div>
+        <div><img class="about-hero-photo" src="/joe-pollard.jpg" alt="Joe Pollard, CPA"></div>
+      </div>
+    </div>
+  </section>
+  <nav class="proof-bar" aria-label="Advisory services"><div class="container proof-grid">{service_links}</div></nav>
+  <section id="industries" class="section">
+    <div class="container bio-grid">
+      <div class="bio-copy">
+        <p class="eyebrow">Industry expertise</p>
+        <h2>Find your industry</h2>
+        <ul class="industry-list">{cards}</ul>
+      </div>
+      <aside class="experience-card">
+        <p class="eyebrow">Your advisor</p>
+        <h3>Joe Pollard, CPA, MBA</h3>
+        <p>Joe works directly with owners on accounting, staffing and operating decisions.</p>
+        <hr>
+        <h3>Financial operations</h3>
+        <p>At TruBridge, Joe supported forecasting and performance reviews for a business unit with more than $225 million in annual revenue.</p>
+        <hr>
+        <h3>Budgeting and investment</h3>
+        <p>At Accenture, Joe was responsible for executing a $1.5 billion annual operating budget.</p>
+        <a href="/about-joe-pollard-cpa.html">More about Joe →</a>
+      </aside>
+    </div>
+  </section>
+  <section class="container cta-box">
+    <p class="eyebrow">Complimentary financial review</p>
+    <h2>What decision are you facing?</h2>
+    <p>Spend 30 minutes with Joe discussing your priorities. {region}</p>
+    <a class="button button-primary" href="{review}">Request a free financial review</a>
+  </section>
+</main>'''
+render(home, 'Charlotte CPA Services by Industry | Woodson Andrews',
+       'Explore CPA-led bookkeeping, fractional CFO and HR services for contractors, landscapers, healthcare practices and beauty businesses in Charlotte and nationwide.',
+       None, None, directory_content)
 
 from resources import build
 pages = build(root, base, header, footer, fonts, cta, rows)

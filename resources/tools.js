@@ -45,11 +45,48 @@ if (typeof document !== "undefined") {
   const inputs = [...tool.querySelectorAll("input")];
   const output = tool.querySelector("output");
   const dollars = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
+  const note = tool.querySelector(".interpretation");
+  function explain(values, results) {
+    const amounts = Object.values(results);
+    const money = n => dollars.format(cents(n));
+    if (id === "seasonal") {
+      const balances = amounts.slice(0, -1);
+      const low = Math.min(...balances);
+      const month = balances.indexOf(low) + 1;
+      return (low < 0
+        ? `An extra ${money(-low)} at the start would cover the deepest month-end gap, in month ${month}.`
+        : `Your lowest month-end balance is ${money(low)} in month ${month}.`) +
+        " Check whether payroll comes due before customer payments that month.";
+    }
+    if (id === "salon") {
+      const [chairs, occupied, rent, fixed, supplies] = values;
+      if (!chairs) return "Enter the number of chairs you can rent to test your capacity.";
+      if (rent <= supplies) return "Each rental brings in no more than its variable costs. Review the rent and supplies per chair before adding renters.";
+      const required = Number(amounts[2]);
+      if (!Number.isFinite(required)) return `Even at full occupancy, monthly costs exceed rent by ${money(fixed - chairs * (rent - supplies))}.`;
+      const gap = required - occupied;
+      if (gap > 0) return `You need ${gap} more rented ${gap === 1 ? "chair" : "chairs"} to cover monthly costs at this rent.`;
+      if (!occupied) return "With no fixed costs, each rented chair adds " + money(rent - supplies) + " per month.";
+      const after = cents(amounts[1] - rent + supplies);
+      return `One more vacancy would leave a monthly ${after < 0 ? "loss" : "profit"} of ${money(Math.abs(after))}. Compare that with the typical time it takes to fill a chair.`;
+    }
+    const profit = cents(amounts.at(-2));
+    if (amounts.at(-1) === null) return "Revenue is zero, so a percentage margin cannot be calculated. Check the revenue entry first.";
+    if (profit < 0) return `You need ${money(-profit)} more revenue to break even at these costs. ` +
+      (id === "trades" ? "Check return trips and parts against the ticket." : "Check remaining costs and whether extra work has been approved.");
+    if (!profit) return "Revenue just covers the costs entered. Any additional cost would put this job at a loss.";
+    if (id === "contractor") return `You have ${money(profit)} left after overhead. A cost overrun of that amount would use up the job’s profit. Check outstanding supplier bills before committing these funds.`;
+    const after = cents(profit - values[2]);
+    return `One extra unbilled technician hour would leave a ${after < 0 ? "loss" : "profit"} of ${money(Math.abs(after))}, assuming no extra parts or travel costs.`;
+  }
   function update() {
+    note.textContent = "";
     output.replaceChildren();
     if (id === "practice") {
       const done = inputs.filter(input => input.checked).length;
       output.textContent = done + " of " + inputs.length + " checks complete";
+      note.textContent = done === inputs.length ? "All eight items reviewed. Assign a follow-up date to any discrepancies before the next close." :
+        "Next up · " + inputs.find(input => !input.checked).parentElement.textContent.trim();
       return done === inputs.length;
     }
     if (!inputs.every(input => input.validity.valid)) {
@@ -57,12 +94,16 @@ if (typeof document !== "undefined") {
       return false;
     }
     try {
-      const results = calculations[id](inputs.map(input => input.valueAsNumber));
+      const values = inputs.map(input => input.valueAsNumber);
+      const results = calculations[id](values);
+      note.textContent = explain(values, results);
       for (const [label, value] of Object.entries(results)) {
         const line = document.createElement("span");
         const formatted = typeof value === "string" ? value : value === null ? "Undefined at zero revenue" :
           label.endsWith("%") ? value.toFixed(2) + "%" : dollars.format(cents(value));
-        line.textContent = label + " · " + formatted;
+        const figure = document.createElement("strong");
+        figure.textContent = formatted;
+        line.append(label + " · ", figure);
         output.append(line);
       }
       return true;
@@ -72,11 +113,15 @@ if (typeof document !== "undefined") {
     }
   }
   update();
-  tool.addEventListener("input", update);
+  tool.addEventListener("input", () => {
+    const valid = update();
+    rememberTool(id, id === "practice" && valid ? "completed" : "edited");
+  });
   tool.addEventListener("reset", () => setTimeout(update));
   tool.addEventListener("submit", event => {
     event.preventDefault();
     if (update()) {
+      if (referral.status === "edited") rememberTool(id, "completed");
       output.focus();
       track(id === "practice" ? "checklist_complete" : "calculator_complete", id);
     }

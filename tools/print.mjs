@@ -10,6 +10,7 @@ export async function worksheetPDF(page, id) {
       field.checked = false;
     });
     document.querySelector('output').remove();
+    document.querySelectorAll('.interpretation, .tool-label').forEach(el => el.remove());
     const form = document.querySelector('[data-tool]');
     const next = form.nextElementSibling;
     next.style.breakBefore = 'page';
